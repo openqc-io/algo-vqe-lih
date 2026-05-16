@@ -1,0 +1,71 @@
+{
+  "slug": "vqe-lih",
+  "name": "VQE - LiH Ground State",
+  "version": "1.0.0",
+  "author": "openqc-team",
+  "license": "Apache-2.0",
+  "description": "Find the ground state energy of the lithium hydride molecule using VQE.",
+  "owner": "openqc",
+  "scope": "catalog",
+  "access": "open",
+  "implementation_mode": "catalog_synced",
+  "industries": [
+    "chemistry"
+  ],
+  "techniques": [
+    "vqe"
+  ],
+  "difficulty": "intermediate",
+  "computation_model": "gate",
+  "algorithm_type": "vqa",
+  "qubit_count": 4,
+  "min_qubits": 4,
+  "recommended_backends": [
+    "vortex-noiseless"
+  ],
+  "tags": [
+    "chemistry",
+    "vqe",
+    "molecular"
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "bond_length": {
+        "type": "number",
+        "description": "Li-H bond length in Angstroms (default 1.546)"
+      },
+      "optimizer": {
+        "type": "string",
+        "description": "Classical optimizer (default COBYLA)"
+      },
+      "max_iterations": {
+        "type": "number",
+        "description": "Max VQE iterations (default 300)"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "ground_state_energy": {
+        "type": "number"
+      },
+      "optimal_params": {
+        "type": "array"
+      },
+      "total_iterations": {
+        "type": "number"
+      }
+    }
+  },
+  "template_path": "template.py",
+  "status": "available",
+  "metadata": {
+    "year_introduced": null,
+    "source": "ported from in-image builtin",
+    "academic_intro": "Can quantum chemistry scale beyond simple molecules? VQE finds the ground state energy of lithium hydride \u2014 a step up from H2 that pushes toward practical molecular simulation.",
+    "expected_takeaway": "You will see VQE converge to the LiH ground state energy and can compare against exact diagonalization."
+  }
+}
